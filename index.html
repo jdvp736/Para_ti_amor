@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Quieres ser mi San Valentín?</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff4e8a,#6a5cff);
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    color:white;
+}
+
+.wrapper{
+    position:relative;
+    width:450px;
+    height:450px;
+}
+
+.heart{
+    position:absolute;
+    width:300px;
+    height:300px;
+    background:#ff2e63;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) rotate(-45deg);
+    animation:pulse 2s infinite;
+}
+
+.heart:before,
+.heart:after{
+    content:"";
+    position:absolute;
+    width:300px;
+    height:300px;
+    background:#ff2e63;
+    border-radius:50%;
+}
+
+.heart:before{
+    top:-150px;  
+    left:0;
+}
+
+.heart:after{
+    left:150px;   
+    top:0;
+}
+
+
+@keyframes pulse{
+    0%{ transform:translate(-50%,-50%) rotate(-45deg) scale(1); }
+    50%{ transform:translate(-50%,-50%) rotate(-45deg) scale(1.05); }
+    100%{ transform:translate(-50%,-50%) rotate(-45deg) scale(1); }
+}
+
+
+.content{
+    position:absolute;
+    top:45%;   
+    left:50%;
+    transform:translate(-50%, -50%);
+    width:70%;
+    text-align:center;
+    z-index:2;
+}
+
+.content h2{
+    font-size:1.3rem;
+    margin-bottom:15px;
+}
+
+.content p{
+    font-size:0.85rem;
+    line-height:1.4;
+    margin-bottom:20px;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:30px;
+    margin:5px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+#yes{ background:#00ffb3; }
+#no{ background:#ff3b5c; color:white; }
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.floating-heart{
+    position:absolute;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{ transform:translateY(100vh); opacity:1; }
+    100%{ transform:translateY(-10vh); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+    <div class="heart"></div>
+
+    <div class="content">
+        <h2>¿Quieres ser mi San Valentín? 💖</h2>
+
+        <p>
+        Amor de verdad quiero que sea tú y yo contra el mundo.  
+        Quiero quererte, amarte y apreciarte con todo mi corazón en todo momento.  
+        No quiero mostrar ni dar mis sentimientos a alguien más aparte de ti,  
+        y nunca quiero separarme de ti mi amor.  
+        Quiero que estés junto a mí por el resto de mi vida  
+        y que este primer San Valentín sea uno de muchos mi amor.  
+        Dime… ¿aceptas? 💘
+        </p>
+
+        <button id="yes">Sí 💘</button>
+        <button id="no">No 😅</button>
+    </div>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+
+let scale = 1;
+let clicks = 0;
+
+const frases = [
+"¿Segura?",
+"¿Segurísima?",
+"¿Segura segura?",
+"Piénsalo mejor",
+"Última oportunidad"
+];
+
+noBtn.addEventListener("click",()=>{
+    clicks++;
+    scale += 0.3;
+    yesBtn.style.transform = `scale(${scale})`;
+
+    if(clicks <= frases.length){
+        noBtn.innerText = frases[clicks-1];
+    }
+    if(clicks >= frases.length){
+        noBtn.style.display="none";
+    }
+});
+
+yesBtn.addEventListener("click",()=>{
+    window.location.href="poema.html";
+});
+
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("floating-heart");
+    heart.innerText="💖";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=Math.random()*20+15+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove();},6000);
+}
+setInterval(createHeart,400);
+</script>
+
+</body>
+</html>
